@@ -1,0 +1,756 @@
+# ============================================================
+# .gitignore - Projeto C++ Multiplataforma
+# Linux (Debian/Red Hat/Arch), Windows e macOS
+# ============================================================
+
+
+# ============================================================
+# 1. ARQUIVOS DE BUILD / COMPILAÇÃO
+# ============================================================
+
+# Build directories comuns
+/build/
+/build-*/
+/_build/
+/out/
+/output/
+/bin/
+/obj/
+
+# CMake
+/CMakeFiles/
+/CMakeCache.txt
+/cmake-build-*/
+/cmake_install.cmake
+/CTestTestfile.cmake
+/install_manifest.txt
+/compile_commands.json
+
+# CMake User Presets / configurações locais
+/CMakeUserPresets.json
+
+# Ninja
+.ninja_deps
+.ninja_log
+
+# Autotools / GNU Build System
+/autom4te.cache/
+/aclocal.m4
+/compile
+/configure
+/config.status
+/config.log
+/Makefile.in
+*.la
+*.lo
+.libs/
+
+# Meson
+/meson-private/
+/meson-info/
+/meson-logs/
+/meson-uninstalled/
+/builddir/
+
+# Conan
+/conanbuild.*
+/conaninfo.txt
+/conan_toolchain.cmake
+/conandata.yml
+/conan.lock
+/conan_cache/
+
+# vcpkg - arquivos locais/cache
+/vcpkg_installed/
+/vcpkg/packages/
+/vcpkg/buildtrees/
+/vcpkg/downloads/
+
+# Bazel
+/bazel-*
+/bazel-bin/
+/bazel-out/
+/bazel-testlogs/
+/bazel-workspace/
+
+
+# ============================================================
+# 2. ARTEFATOS DE COMPILAÇÃO - C/C++
+# ============================================================
+
+# Objetos
+*.o
+*.obj
+*.lo
+
+# Dependências geradas pelo compilador
+*.d
+*.dd
+
+# Bibliotecas estáticas
+*.a
+*.lib
+
+# Bibliotecas compartilhadas
+*.so
+*.so.*
+*.dll
+*.dylib
+
+# Executáveis
+*.exe
+*.out
+*.app
+
+# Arquivos de debug / símbolos
+*.dSYM/
+*.pdb
+*.ilk
+*.idb
+*.exp
+
+# Pré-compilados
+*.gch
+*.pch
+*.ipch
+
+# Coverage
+*.gcda
+*.gcno
+*.gcov
+coverage/
+coverage-*/
+
+
+# ============================================================
+# 3. LINUX / UNIX
+# ============================================================
+
+# Arquivos temporários de editores/programas
+*~
+.#*
+*.swp
+*.swo
+
+# Vim
+[._]*.s[a-v][a-z]
+[._]*.sw[a-p]
+[._]s[a-rt-v][a-z]
+[._]ss[a-gi-z]
+*.un~
+Session.vim
+.netrwhist
+
+# Emacs
+*~
+\#*\#
+.\#*
+
+# Core dumps
+core
+core.*
+*.core
+
+# Valgrind
+valgrind-out-*
+callgrind.out.*
+cachegrind.out.*
+massif.out.*
+helgrind.log
+drd.log
+
+# GDB
+.gdb_history
+
+# ccache
+.ccache/
+*.ccache
+
+# Clang
+.clangd/
+
+# clang-tidy / ferramentas locais
+.clang-tidy.local
+.clang-format.local
+
+# Linux desktop / file managers
+.directory
+.Trash-*
+.nfs*
+
+
+# ============================================================
+# 4. WINDOWS
+# ============================================================
+
+# Executáveis e bibliotecas Windows
+*.exe
+*.dll
+*.lib
+*.pdb
+*.ilk
+*.exp
+
+# Visual Studio
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.VC.db
+*.VC.VC.opendb
+
+# Visual Studio Code - configurações locais
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+
+# MSBuild
+[Bb]in/
+[Oo]bj/
+*.tlog/
+*.lastbuildstate
+
+# Visual Studio Code / C++ caches
+*.vcxproj.user
+
+# Windows Installer / build artifacts
+*.msi
+*.msm
+*.msp
+
+# Windows crash dumps
+*.dmp
+
+# Windows thumbnails / metadata
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+Desktop.ini
+
+
+# ============================================================
+# 5. MACOS
+# ============================================================
+
+# Finder
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Resource forks
+._*
+
+# Spotlight
+.Spotlight-V100
+
+# Trash
+.Trashes
+
+# Volumes
+.VolumeIcon.icns
+
+# AppleDouble
+.DocumentRevisions-V100
+
+# Xcode
+DerivedData/
+build/
+*.xcuserstate
+*.xcworkspace/xcuserdata/
+*.xcodeproj/xcuserdata/
+*.xcodeproj/project.xcworkspace/xcuserdata/
+*.moved-aside
+
+# Swift Package Manager (caso seja usado junto ao C++)
+.build/
+
+
+# ============================================================
+# 6. IDEs / EDITORES
+# ============================================================
+
+# JetBrains CLion / IntelliJ
+.idea/
+*.iml
+cmake-build-*/
+
+# Eclipse
+.project
+.cproject
+.settings/
+
+# Qt Creator
+*.pro.user
+*.pro.user.*
+*.qbs.user
+*.qbs.user.*
+.qtc_clangd/
+
+# Code::Blocks
+*.cbp
+*.depend
+*.layout
+
+# Sublime Text
+*.sublime-workspace
+*.sublime-project
+
+# Qt / Designer
+*.autosave
+
+# KDevelop
+.kdev4/
+
+# C++ Builder / Embarcadero
+*.cbproj.local
+*.dsk
+*.tvsconfig
+
+# Xcode user data
+xcuserdata/
+
+
+# ============================================================
+# 7. VISUAL STUDIO CODE
+# ============================================================
+
+# Ignorar configurações específicas da máquina,
+# mantendo arquivos de configuração compartilháveis.
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+!.vscode/c_cpp_properties.json
+
+# VS Code workspace
+*.code-workspace
+
+
+# ============================================================
+# 8. COMPILADORES / TOOLCHAINS
+# ============================================================
+
+# GCC / G++
+*.s
+*.S
+
+# LLVM / Clang
+*.bc
+
+# Intel Compiler
+*.optrpt
+
+# Intel oneAPI / compiladores
+*.d
+*.mod
+
+# Fortran modules (caso o projeto possua componentes mistos)
+*.mod
+
+
+# ============================================================
+# 9. GERENCIADORES DE DEPENDÊNCIAS
+# ============================================================
+
+# Conan
+.conan/
+.conan2/
+conanbuild.*
+conanrun.*
+conandeps.*
+/build/
+
+# vcpkg
+/vcpkg_installed/
+
+# Hunter
+/.hunter/
+
+# FetchContent / dependências baixadas
+/_deps/
+/deps-build/
+
+
+# ============================================================
+# 10. TESTES / BENCHMARKS / PROFILING
+# ============================================================
+
+# Resultados de testes
+/test-results/
+/test-results-*/
+/tests/results/
+/tests/output/
+
+# GoogleTest / Catch2 / benchmarks
+/benchmark-results/
+/benchmarks/results/
+
+# Profiling
+*.prof
+*.profraw
+*.profdata
+
+# Sanitizers
+asan.*
+ubsan.*
+msan.*
+tsan.*
+
+# AddressSanitizer / LeakSanitizer logs
+*.asan.log
+*.lsan.log
+*.ubsan.log
+
+
+# ============================================================
+# 11. COBERTURA DE CÓDIGO
+# ============================================================
+
+coverage/
+.coverage/
+*.gcda
+*.gcno
+*.gcov
+lcov.info
+*.lcov
+
+
+# ============================================================
+# 12. DOCUMENTAÇÃO GERADA
+# ============================================================
+
+# Doxygen
+/docs/html/
+/docs/latex/
+/docs/man/
+/docs/xml/
+/docs/rtf/
+/docs/chm/
+/docs/doxygen-awesome-css/
+
+# Sphinx
+/docs/_build/
+/docs/.doctrees/
+
+# MkDocs
+/site/
+
+
+# ============================================================
+# 13. LOGS
+# ============================================================
+
+*.log
+*.log.*
+logs/
+log/
+*.trace
+*.stackdump
+
+
+# ============================================================
+# 14. ARQUIVOS TEMPORÁRIOS
+# ============================================================
+
+*.tmp
+*.temp
+*.temp.*
+*.bak
+*.backup
+*.old
+*.orig
+*.rej
+*.swp
+*.swo
+*.cache
+*.lock
+
+# Arquivos temporários comuns
+~*
+*~
+.#*
+\#*\#
+
+# Arquivos temporários de compiladores
+*.tmp
+*.ilk
+*.tlog
+
+
+# ============================================================
+# 15. ARQUIVOS DE BACKUP
+# ============================================================
+
+# Editores
+*.bak
+*.backup
+*.old
+*.orig
+*.save
+*.swp
+*.swo
+
+# Backups compactados
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.tar.bz2
+*.tbz2
+*.tar.xz
+*.txz
+*.7z
+*.rar
+
+# ATENÇÃO:
+# Se arquivos compactados fizerem parte dos releases oficiais
+# do projeto, remova as extensões acima.
+
+
+# ============================================================
+# 16. ARQUIVOS DE SISTEMA / METADADOS
+# ============================================================
+
+# Linux / Unix
+.directory
+.Trash-*
+.nfs*
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+Desktop.ini
+
+
+# ============================================================
+# 17. CONFIGURAÇÕES LOCAIS
+# ============================================================
+
+# Arquivos de configuração específicos da máquina
+*.local
+*.local.*
+.local/
+
+# Variáveis de ambiente
+.env
+.env.*
+!.env.example
+
+# Configurações de desenvolvimento local
+*.user
+*.user.*
+*.suo
+
+# IMPORTANTE:
+# Não ignore arquivos de configuração que sejam necessários
+# para reproduzir o build em outra máquina.
+
+
+# ============================================================
+# 18. SEGREDOS / CREDENCIAIS
+# ============================================================
+
+# Chaves privadas e certificados locais
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+
+# Credenciais comuns
+credentials.json
+secrets.json
+secrets.yaml
+secrets.yml
+
+# Chaves SSH que eventualmente sejam colocadas no projeto
+id_rsa
+id_rsa.pub
+id_dsa
+id_dsa.pub
+id_ecdsa
+id_ecdsa.pub
+id_ed25519
+id_ed25519.pub
+
+
+# ============================================================
+# 19. GERAÇÃO DE CÓDIGO
+# ============================================================
+
+# Código intermediário/gerado
+/generated/
+/generated-code/
+/gen/
+
+# Arquivos gerados automaticamente
+*.generated.cpp
+*.generated.cc
+*.generated.h
+*.generated.hpp
+
+
+# ============================================================
+# 20. DOCUMENTAÇÃO / EDITORES DE TEXTO
+# ============================================================
+
+# Arquivos de recuperação
+*.swp
+*.swo
+*.swn
+*.un~
+
+# Arquivos de lock de editores
+.#*
+.~lock.*
+
+
+# ============================================================
+# 21. PACOTES / RELEASES GERADOS LOCALMENTE
+# ============================================================
+
+/release/
+/releases/
+/dist/
+/packages/
+/artifacts/
+
+# Instaladores gerados
+*.deb
+*.rpm
+*.pkg
+*.dmg
+*.msi
+*.msix
+*.appx
+
+
+# ============================================================
+# 22. DOCKER / CONTAINERS - ARQUIVOS LOCAIS
+# ============================================================
+
+# Docker volumes locais
+.docker/
+
+# Docker Compose overrides locais
+docker-compose.override.yml
+
+# Imagens/exportações locais
+*.tar
+
+
+# ============================================================
+# 23. SISTEMAS DE BUILD ADICIONAIS
+# ============================================================
+
+# Premake
+*.make
+
+# SCons
+.sconsign.dblite
+.sconf_temp/
+.sconsign
+
+# Buck
+/buck-out/
+
+# Gradle (caso usado para alguma ferramenta auxiliar)
+/.gradle/
+/build/
+
+
+# ============================================================
+# 24. PROFILING / DEBUGGING
+# ============================================================
+
+# GNU profiler
+gmon.out
+
+# LLDB
+.lldbinit
+
+# Debuggers / dumps
+*.dmp
+*.dump
+*.mdmp
+
+# Perf
+perf.data
+perf.data.old
+
+
+# ============================================================
+# 25. GIT
+# ============================================================
+
+# Arquivos criados pelo Git
+*.orig
+
+# Git hooks locais
+.git/hooks/*.local
+
+# Arquivos de configuração local
+.gitconfig.local
+
+# Worktrees locais
+.git-worktrees/
+
+
+# ============================================================
+# 26. ARQUIVOS DE SO
+# ============================================================
+
+# Linux
+lost+found/
+
+# macOS
+.DS_Store
+.AppleDB
+.AppleDesktop
+Network Trash Folder
+Temporary Items
+.apdisk
+
+# Windows
+$RECYCLE.BIN/
+*.lnk
+*.stackdump
+
+
+# ============================================================
+# 27. MISC
+# ============================================================
+
+# Arquivos de editor / IDE
+*.swp
+*.swo
+*.bak
+*.tmp
+
+# Arquivos temporários genéricos
+temp/
+tmp/
+cache/
+.cache/
+
+# Resultados locais
+/output/
+/outputs/
+/results/
+
+# Arquivos de máquina local
+machine.local
+local.config
