@@ -10,6 +10,7 @@
 
 # Build directories comuns
 /build/
+build/
 /build-*/
 /_build/
 /out/
