@@ -1,0 +1,92 @@
+---
+Language: Cpp
+BasedOnStyle: LLVM
+
+# ----- Indentação -----
+
+IndentWidth: 4
+TabWidth: 4
+UseTab: Never
+ContinuationIndentWidth: 8
+
+# ----- Limite de linha -----
+
+ColumnLimit: 110
+
+# ----- Chaves -----
+
+BreakBeforeBraces: Attach
+# Nunca colocar funções curtas em uma linha
+AllowShortFunctionsOnASingleLine: None
+# Nunca colocar blocos curtos em uma linha
+AllowShortBlocksOnASingleLine: Never
+# Nunca colocar if/else curtos em uma linha
+AllowShortIfStatementsOnASingleLine: Never
+# Nunca colocar loops curtos em uma linha
+AllowShortLoopsOnASingleLine: false
+
+# ----- Parênteses / espaçamento -----
+
+SpaceBeforeParens: ControlStatements
+SpaceInEmptyParentheses: false
+SpacesInContainerLiterals: false
+
+# ----- Ponteiros e referências -----
+
+PointerAlignment: Left
+ReferenceAlignment: Left
+
+# ----- Parâmetros e argumentos -----
+
+BinPackArguments: false
+BinPackParameters: false
+
+# ----- Includes -----
+
+SortIncludes: true
+IncludeBlocks: Regroup
+
+IncludeCategories:
+  - Regex: '^"(src|include|project)/'
+    Priority: 1
+  - Regex: '^<'
+    Priority: 2
+  - Regex: '.*'
+    Priority: 3
+
+
+# ----- Switch -----
+
+IndentCaseLabels: true
+IndentCaseBlocks: false
+# Nunca colocar case curto em uma linha
+AllowShortCaseLabelsOnASingleLine: false
+
+
+# ----- Templates -----
+
+AlwaysBreakTemplateDeclarations: Yes
+
+# ----- Namespaces -----
+
+NamespaceIndentation: None
+
+# ----- Comentários -----
+
+ReflowComments: true
+
+# ----- Strings -----
+
+BreakStringLiterals: false
+
+# ----- Lambda -----
+# Nunca colocar lambdas curtas em uma linha
+AllowShortLambdasOnASingleLine: None
+
+
+# ----- C++ moderno -----
+
+Standard: c++20
+Cpp11BracedListStyle: true
+AlignAfterOpenBracket: Align
+AllowAllParametersOfDeclarationOnNextLine: false
