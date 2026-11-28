@@ -14,7 +14,7 @@ int main() {
         return 1;
     }
 
-    printNetworkInterfaces(interfaces);
+    printNetworkInterfacesGrouped(interfaces);
 
     return 0;
 }

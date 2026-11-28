@@ -4,6 +4,6 @@
 
 #include "../network/network.h"
 
-void printNetworkInterface(const NetworkInterface& iface);
-
 void printNetworkInterfaces(const std::vector<NetworkInterface>& interfaces);
+
+void printNetworkInterfacesGrouped(const std::vector<NetworkInterface>& interfaces);
