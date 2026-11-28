@@ -8,6 +8,8 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 
 add_executable(${CMAKE_PROJECT_NAME}
     src/main.cpp
+    src/network/network.cpp
+    src/utils/display.cpp
 )
 
 target_compile_options(${CMAKE_PROJECT_NAME} PRIVATE
