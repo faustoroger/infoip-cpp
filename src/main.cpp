@@ -1,4 +1,5 @@
 #include <arpa/inet.h>
+#include <array>
 #include <ifaddrs.h>
 #include <iostream>
 #include <memory>
@@ -29,7 +30,7 @@ int main() {
             continue;
         }
 
-        char address[INET6_ADDRSTRLEN] = {};
+        std::array<char, INET6_ADDRSTRLEN> address{};
 
         const void* addr = nullptr;
 
@@ -43,11 +44,11 @@ int main() {
             addr = &ipv6->sin6_addr;
         }
 
-        if (inet_ntop(family, addr, address, sizeof(address)) == nullptr) {
+        if (inet_ntop(family, addr, address.data(), address.size()) == nullptr) {
             continue;
         }
 
-        std::cout << "Interface: " << iface->ifa_name << "\nIP: " << address
+        std::cout << "Interface: " << iface->ifa_name << "\nIP: " << address.data()
                   << "\nTipo: " << (family == AF_INET ? "IPv4" : "IPv6")
                   << "\nAtiva: " << ((iface->ifa_flags & IFF_UP) ? "Sim" : "Nao")
                   << "\nLoopback: " << ((iface->ifa_flags & IFF_LOOPBACK) ? "Sim" : "Nao")
