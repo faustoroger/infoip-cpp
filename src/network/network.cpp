@@ -2,14 +2,21 @@
 
 #include <arpa/inet.h>
 #include <array>
+#include <format>
 #include <ifaddrs.h>
+#include <map>
 #include <memory>
 #include <net/if.h>
 #include <netinet/in.h>
+#include <netpacket/packet.h>
 #include <sys/socket.h>
 
-// Converte o endereço IP para texto.
+// Converts an IP address to text.
 std::string getIPAddress(const struct sockaddr* address) {
+
+    if (address == nullptr) {
+        return "";
+    }
 
     std::array<char, INET6_ADDRSTRLEN> buffer{};
 
@@ -41,7 +48,34 @@ std::string getIPAddress(const struct sockaddr* address) {
     return buffer.data();
 }
 
-// Identifica IPv4 ou IPv6.
+// Converts a MAC address to text.
+std::string getMacAddress(const struct sockaddr* address) {
+
+    if (address == nullptr || address->sa_family != AF_PACKET) {
+        return "";
+    }
+
+    auto* mac = reinterpret_cast<const sockaddr_ll*>(address);
+
+    if (mac->sll_halen == 0) {
+        return "";
+    }
+
+    std::string result;
+
+    for (unsigned int i = 0; i < mac->sll_halen; ++i) {
+
+        if (i > 0) {
+            result += ':';
+        }
+
+        result += std::format("{:02x}", mac->sll_addr[i]);
+    }
+
+    return result;
+}
+
+// Identifies the type of address (IPv4 or IPv6).
 std::string getAddressFamily(int family) {
 
     if (family == AF_INET) {
@@ -55,19 +89,19 @@ std::string getAddressFamily(int family) {
     return "Desconhecido";
 }
 
-// Verifica se a interface está ativa.
+// Checks whether the interface is active.
 bool isInterfaceUp(unsigned int flags) {
 
     return (flags & IFF_UP) != 0;
 }
 
-// Verifica se a interface é loopback.
+// Checks if the interface is loopback.
 bool isLoopback(unsigned int flags) {
 
     return (flags & IFF_LOOPBACK) != 0;
 }
 
-// Obtém todas as interfaces de rede.
+// Gets the network interfaces.
 std::vector<NetworkInterface> getNetworkInterfaces() {
 
     struct ifaddrs* interfaces = nullptr;
@@ -76,11 +110,35 @@ std::vector<NetworkInterface> getNetworkInterfaces() {
         return {};
     }
 
-    // Libera automaticamente a memória.
+    // Automatically frees memory.
     auto cleanup = std::unique_ptr<struct ifaddrs, decltype(&freeifaddrs)>(interfaces, freeifaddrs);
 
-    std::vector<NetworkInterface> result;
+    std::map<std::string, NetworkInterface> grouped;
 
+    // First pass: identifies the interfaces and their MACs.
+    for (auto* iface = interfaces; iface != nullptr; iface = iface->ifa_next) {
+
+        if (iface->ifa_addr == nullptr) {
+            continue;
+        }
+
+        auto& networkInterface = grouped[iface->ifa_name];
+
+        networkInterface.name = iface->ifa_name;
+        networkInterface.active = isInterfaceUp(iface->ifa_flags);
+        networkInterface.loopback = isLoopback(iface->ifa_flags);
+
+        if (iface->ifa_addr->sa_family == AF_PACKET) {
+
+            std::string mac = getMacAddress(iface->ifa_addr);
+
+            if (!mac.empty()) {
+                networkInterface.mac = mac;
+            }
+        }
+    }
+
+    // Second pass: identifies IPv4 and IPv6 addresses.
     for (auto* iface = interfaces; iface != nullptr; iface = iface->ifa_next) {
 
         if (iface->ifa_addr == nullptr) {
@@ -93,21 +151,27 @@ std::vector<NetworkInterface> getNetworkInterfaces() {
             continue;
         }
 
-        std::string ip = getIPAddress(iface->ifa_addr);
+        std::string ipAddr = getIPAddress(iface->ifa_addr);
 
-        if (ip.empty()) {
+        if (ipAddr.empty()) {
             continue;
         }
 
-        NetworkInterface networkInterface;
+        IPAddress address;
 
-        networkInterface.name = iface->ifa_name;
-        networkInterface.ip = ip;
-        networkInterface.type = getAddressFamily(family);
-        networkInterface.active = isInterfaceUp(iface->ifa_flags);
-        networkInterface.loopback = isLoopback(iface->ifa_flags);
+        address.address = ipAddr;
+        address.type = getAddressFamily(family);
 
-        result.push_back(networkInterface);
+        grouped[iface->ifa_name].addresses.push_back(address);
+    }
+
+    std::vector<NetworkInterface> result;
+
+    for (auto& [name, networkInterface] : grouped) {
+
+        if (!networkInterface.addresses.empty()) {
+            result.push_back(std::move(networkInterface));
+        }
     }
 
     return result;

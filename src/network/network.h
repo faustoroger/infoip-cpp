@@ -3,26 +3,37 @@
 #include <string>
 #include <vector>
 
+// Represents an IP address.
+struct IPAddress {
+    std::string address;
+    std::string type;
+};
+
+// Represents a network interface.
 struct NetworkInterface {
     std::string name;
-    std::string ip;
-    std::string type;
+    std::string mac;
 
     bool active;
     bool loopback;
+
+    std::vector<IPAddress> addresses;
 };
 
-// Obtém as interfaces de rede.
+// Gets the network interfaces.
 std::vector<NetworkInterface> getNetworkInterfaces();
 
-// Converte um endereço IP para texto.
+// Converts an IP address to text.
 std::string getIPAddress(const struct sockaddr* address);
 
-// Identifica o tipo do endereço.
+// Converts a MAC address to text.
+std::string getMacAddress(const struct sockaddr* address);
+
+// Identifies the type of address.
 std::string getAddressFamily(int family);
 
-// Verifica se a interface está ativa.
+// Checks whether the interface is active.
 bool isInterfaceUp(unsigned int flags);
 
-// Verifica se a interface é loopback.
+// Checks if the interface is loopback.
 bool isLoopback(unsigned int flags);

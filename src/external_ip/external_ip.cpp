@@ -7,7 +7,7 @@
 #include <nlohmann/json_fwd.hpp>
 #include <string>
 
-using json = nlohmann::json;
+using nlohmann::json;
 
 namespace ExternalIP {
 

@@ -2,34 +2,29 @@
 
 #include <format>
 #include <iostream>
-#include <map>
 
-// Prints interfaces grouped by name.
+// Prints the grouped network interfaces.
 void printNetworkInterfacesGrouped(const std::vector<NetworkInterface>& interfaces) {
 
-    // Agrupa as interfaces pelo nome.
-    std::map<std::string, std::vector<NetworkInterface>> grouped;
-
     for (const auto& iface : interfaces) {
-        grouped[iface.name].push_back(iface);
-    }
 
-    // Percorre os grupos.
-    for (const auto& [name, items] : grouped) {
+        std::cout << std::format("\nInterface: {}\n"
+                                 "-------------------------\n"
+                                 "MAC: {}\n"
+                                 "Active: {}\n"
+                                 "Loopback: {}\n\n",
+                                 iface.name,
+                                 iface.mac.empty() ? "N/A" : iface.mac,
+                                 iface.active ? "Yes" : "No",
+                                 iface.loopback ? "Yes" : "No");
 
-        std::cout << "\nInterface: " << name << "\n-------------------------\n";
-
-        // Imprime os endereços da interface.
-        for (const auto& iface : items) {
+        // Prints the interface IP addresses.
+        for (const auto& address : iface.addresses) {
 
             std::cout << std::format("IP: {}\n"
-                                     "Type: {}\n"
-                                     "Active: {}\n"
-                                     "Loopback: {}\n\n",
-                                     iface.ip,
-                                     iface.type,
-                                     iface.active ? "Yes" : "No",
-                                     iface.loopback ? "Yes" : "No");
+                                     "Type: {}\n\n",
+                                     address.address,
+                                     address.type);
         }
 
         std::cout << "================================\n";
@@ -41,9 +36,9 @@ void printExternalIP(const ExternalIP::IPInfo& info) {
 
     std::cout << std::format("\n========== EXTERNAL IP ==========\n"
                              "IP: {}\n"
-                             "País: {}\n"
-                             "Região: {}\n"
-                             "Cidade: {}\n"
+                             "Country: {}\n"
+                             "Region: {}\n"
+                             "City: {}\n"
                              "ISP: {}\n"
                              "================================\n",
                              info.ip,

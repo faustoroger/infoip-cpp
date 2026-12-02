@@ -7,6 +7,7 @@ A lightweight C++20 application for Linux that detects local network interfaces 
 - [x]Detect loopback interfaces.
 - [x]Detect active and inactive network interfaces.
 - [x]Display all local IP addresses and their types (IPv4 or IPv6).
+- [x]Display MAC address by interface.
 - [x]Retrieve external public IP addresses using online services.
 - [x]Support fallback providers when the primary external IP service is unavailable.
 
