@@ -1,9 +1,10 @@
 #include "display.h"
 
+#include <format>
 #include <iostream>
 #include <map>
 
-// Imprime as interfaces agrupadas pelo nome.
+// Prints interfaces grouped by name.
 void printNetworkInterfacesGrouped(const std::vector<NetworkInterface>& interfaces) {
 
     // Agrupa as interfaces pelo nome.
@@ -21,11 +22,33 @@ void printNetworkInterfacesGrouped(const std::vector<NetworkInterface>& interfac
         // Imprime os endereços da interface.
         for (const auto& iface : items) {
 
-            std::cout << "IP: " << iface.ip << "\nTipo: " << iface.type
-                      << "\nAtiva: " << (iface.active ? "Sim" : "Nao")
-                      << "\nLoopback: " << (iface.loopback ? "Sim" : "Nao") << "\n\n";
+            std::cout << std::format("IP: {}\n"
+                                     "Type: {}\n"
+                                     "Active: {}\n"
+                                     "Loopback: {}\n\n",
+                                     iface.ip,
+                                     iface.type,
+                                     iface.active ? "Yes" : "No",
+                                     iface.loopback ? "Yes" : "No");
         }
 
         std::cout << "================================\n";
     }
+}
+
+// Prints the external IP information.
+void printExternalIP(const ExternalIP::IPInfo& info) {
+
+    std::cout << std::format("\n========== EXTERNAL IP ==========\n"
+                             "IP: {}\n"
+                             "País: {}\n"
+                             "Região: {}\n"
+                             "Cidade: {}\n"
+                             "ISP: {}\n"
+                             "================================\n",
+                             info.ip,
+                             info.country,
+                             info.region,
+                             info.city,
+                             info.isp);
 }
