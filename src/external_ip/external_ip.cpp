@@ -33,17 +33,18 @@ bool request(const std::string& url, json& result) {
     std::string response;
 
     curl_easy_setopt(curl, CURLOPT_URL, url.c_str());
-
     curl_easy_setopt(curl, CURLOPT_WRITEFUNCTION, writeCallback);
-
     curl_easy_setopt(curl, CURLOPT_WRITEDATA, &response);
 
-    curl_easy_setopt(curl, CURLOPT_CONNECTTIMEOUT, 5L);
+    // CONNECTTIMEOUT controls the connection establishment time.
+    curl_easy_setopt(curl, CURLOPT_CONNECTTIMEOUT, 10L);
 
-    curl_easy_setopt(curl, CURLOPT_FOLLOWLOCATION, 0L);
+    // TIMEOUT controls the total time of the connection operation.
+    curl_easy_setopt(curl, CURLOPT_TIMEOUT, 15L);
+
+    curl_easy_setopt(curl, CURLOPT_FOLLOWLOCATION, 1L);
 
     curl_easy_setopt(curl, CURLOPT_SSL_VERIFYPEER, 1L);
-
     curl_easy_setopt(curl, CURLOPT_SSL_VERIFYHOST, 2L);
 
     const CURLcode status = curl_easy_perform(curl);
@@ -56,7 +57,11 @@ bool request(const std::string& url, json& result) {
 
     curl_easy_cleanup(curl);
 
-    if (status != CURLE_OK || httpCode != 200) {
+    if (status != CURLE_OK) {
+        return false;
+    }
+
+    if (httpCode != 200) {
         return false;
     }
 

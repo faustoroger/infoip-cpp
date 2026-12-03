@@ -10,10 +10,11 @@ A lightweight C++20 application for Linux that detects local network interfaces 
 - [x]Display MAC address by interface.
 - [x]Retrieve external public IP addresses using online services.
 - [x]Support fallback providers when the primary external IP service is unavailable.
+- [x]Export all IP addresses in JSON format.
+- [x]Add command-line option for export data in JSON format.
 
 ## Planned Features
 
-- [ ]Export all IP addresses in JSON format.
 - [ ]Add command-line options for customizing output.
 - [ ]Add unit tests.
 - [ ]Add Docker support for running the application on other Linux distributions and operating systems.

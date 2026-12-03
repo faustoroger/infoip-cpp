@@ -755,3 +755,6 @@ cache/
 # Arquivos de máquina local
 machine.local
 local.config
+
+# Arquivo JSON gerado pela ferramenta
+*.json
