@@ -1,7 +1,8 @@
-
 #include <iostream>
 #include <string>
+#include <vector>
 
+#include "cli/cli.h"
 #include "external_ip/external_ip.h"
 #include "json/json_export.h"
 #include "network/network.h"
@@ -9,73 +10,69 @@
 
 int main(int argc, char* argv[]) {
 
-    bool jsonMode = false;
-    std::string filename = "infoip.json";
+    // Parse command-line arguments.
+    const AppConfig config = parse_arguments(argc, argv);
 
-    // Parses command-line arguments.
-    if (argc > 1) {
+    std::vector<NetworkInterface> interfaces;
 
-        std::string argument = argv[1];
+    ExternalIP::IPInfo info{};
+    std::string error;
 
-        if (argument == "--json") {
+    bool externalIPAvailable = false;
 
-            jsonMode = true;
+    // Gets network interfaces.
+    if (config.show_interfaces) {
 
-            if (argc > 2) {
-                filename = argv[2];
-            }
+        interfaces = getNetworkInterfaces();
 
-        } else {
+        if (interfaces.empty()) {
 
-            std::cerr << "Usage: " << argv[0] << " [--json [filename]]\n";
+            std::cerr << "No interfaces found or error getting interfaces.\n";
 
             return 1;
         }
-    }
-
-    // Gets network interfaces.
-    auto interfaces = getNetworkInterfaces();
-
-    if (interfaces.empty()) {
-
-        std::cerr << "No interfaces found or error getting interfaces.\n";
-
-        return 1;
     }
 
     // Gets external IP.
-    ExternalIP::IPInfo info{};
-    std::string error{};
+    if (config.show_external) {
 
-    bool externalIPAvailable = ExternalIP::getPublicIP(info, error);
+        externalIPAvailable = ExternalIP::getPublicIP(info, error);
+    }
 
     // JSON export.
-    if (jsonMode) {
+    if (config.json) {
 
         const ExternalIP::IPInfo* externalIP = externalIPAvailable ? &info : nullptr;
 
-        if (!exportJSON(filename, interfaces, externalIP)) {
+        if (!exportJSON(config.output, interfaces, externalIP)) {
 
-            std::cerr << "Error exporting JSON file: " << filename << "\n";
+            std::cerr << "Error exporting JSON file: " << config.output << "\n";
 
             return 1;
         }
 
-        std::cout << "JSON exported successfully: " << filename << "\n";
+        std::cout << "JSON exported successfully: " << config.output << "\n";
 
-        if (!externalIPAvailable) {
+        if (config.show_external && !externalIPAvailable) {
             std::cerr << "Warning: " << error << "\n";
         }
 
         return 0;
     }
 
-    printNetworkInterfacesGrouped(interfaces);
+    // Display network interfaces.
+    if (config.show_interfaces) {
+        printNetworkInterfacesGrouped(interfaces);
+    }
 
-    if (externalIPAvailable) {
-        printExternalIP(info);
-    } else {
-        std::cerr << "\nError getting external IP: " << error << "\n";
+    // Display external IP.
+    if (config.show_external) {
+
+        if (externalIPAvailable) {
+            printExternalIP(info);
+        } else {
+            std::cerr << "\nError getting external IP: " << error << "\n";
+        }
     }
 
     return 0;

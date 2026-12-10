@@ -2,16 +2,17 @@
 
 #include <fstream>
 #include <nlohmann/json.hpp>
-#include <nlohmann/json_fwd.hpp>
+#include <utility>
 
 using nlohmann::json;
 
 bool exportJSON(const std::string& filename,
                 const std::vector<NetworkInterface>& interfaces,
                 const ExternalIP::IPInfo* externalIP) {
+
     json data;
 
-    // Network interfaces
+    // Network interfaces.
     data["interfaces"] = json::array();
 
     for (const auto& iface : interfaces) {
@@ -30,23 +31,25 @@ bool exportJSON(const std::string& filename,
             interfaceData["addresses"].push_back({{"ip", address.address}, {"type", address.type}});
         }
 
-        data["interfaces"].push_back(interfaceData);
+        data["interfaces"].push_back(std::move(interfaceData));
     }
 
-    // External IP
-
+    // External IP.
     if (externalIP != nullptr) {
+
         data["external_ip"] = {{"ip", externalIP->ip},
                                {"country", externalIP->country},
                                {"region", externalIP->region},
                                {"city", externalIP->city},
                                {"isp", externalIP->isp}};
+
     } else {
+
         data["external_ip"] = nullptr;
     }
 
-    // Writes JSON to file
-    std::ofstream file(filename);
+    // Writes JSON to file.
+    std::ofstream file(filename, std::ios::out | std::ios::trunc);
 
     if (!file.is_open()) {
         return false;
