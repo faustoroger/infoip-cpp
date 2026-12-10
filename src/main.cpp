@@ -1,57 +1,78 @@
-#include <arpa/inet.h>
-#include <ifaddrs.h>
 #include <iostream>
-#include <memory>
-#include <net/if.h>
-#include <netinet/in.h>
 #include <string>
-#include <sys/socket.h>
+#include <vector>
 
-int main() {
-    struct ifaddrs* interfaces = nullptr;
+#include "cli/cli.h"
+#include "external_ip/external_ip.h"
+#include "json/json_export.h"
+#include "network/network.h"
+#include "utils/display.h"
 
-    if (getifaddrs(&interfaces) == -1) {
-        std::cerr << "Erro ao obter interfaces de rede\n";
-        return 1;
+int main(int argc, char* argv[]) {
+
+    // Parse command-line arguments.
+    const AppConfig config = parse_arguments(argc, argv);
+
+    std::vector<NetworkInterface> interfaces;
+
+    ExternalIP::IPInfo info{};
+    std::string error;
+
+    bool externalIPAvailable = false;
+
+    // Gets network interfaces.
+    if (config.show_interfaces) {
+
+        interfaces = getNetworkInterfaces();
+
+        if (interfaces.empty()) {
+
+            std::cerr << "No interfaces found or error getting interfaces.\n";
+
+            return 1;
+        }
     }
 
-    // Libera automaticamente a lista ao sair do escopo.
-    auto cleanup = std::unique_ptr<struct ifaddrs, decltype(&freeifaddrs)>(interfaces, freeifaddrs);
+    // Gets external IP.
+    if (config.show_external) {
 
-    for (auto* iface = interfaces; iface != nullptr; iface = iface->ifa_next) {
-        if (iface->ifa_addr == nullptr) {
-            continue;
+        externalIPAvailable = ExternalIP::getPublicIP(info, error);
+    }
+
+    // JSON export.
+    if (config.json) {
+
+        const ExternalIP::IPInfo* externalIP = externalIPAvailable ? &info : nullptr;
+
+        if (!exportJSON(config.output, interfaces, externalIP)) {
+
+            std::cerr << "Error exporting JSON file: " << config.output << "\n";
+
+            return 1;
         }
 
-        int family = iface->ifa_addr->sa_family;
+        std::cout << "JSON exported successfully: " << config.output << "\n";
 
-        if (family != AF_INET && family != AF_INET6) {
-            continue;
+        if (config.show_external && !externalIPAvailable) {
+            std::cerr << "Warning: " << error << "\n";
         }
 
-        char address[INET6_ADDRSTRLEN] = {};
+        return 0;
+    }
 
-        const void* addr = nullptr;
+    // Display network interfaces.
+    if (config.show_interfaces) {
+        printNetworkInterfacesGrouped(interfaces);
+    }
 
-        if (family == AF_INET) {
-            auto* ipv4 = reinterpret_cast<sockaddr_in*>(iface->ifa_addr);
+    // Display external IP.
+    if (config.show_external) {
 
-            addr = &ipv4->sin_addr;
+        if (externalIPAvailable) {
+            printExternalIP(info);
         } else {
-            auto* ipv6 = reinterpret_cast<sockaddr_in6*>(iface->ifa_addr);
-
-            addr = &ipv6->sin6_addr;
+            std::cerr << "\nError getting external IP: " << error << "\n";
         }
-
-        if (inet_ntop(family, addr, address, sizeof(address)) == nullptr) {
-            continue;
-        }
-
-        std::cout << "Interface: " << iface->ifa_name << "\nIP: " << address
-                  << "\nTipo: " << (family == AF_INET ? "IPv4" : "IPv6")
-                  << "\nAtiva: " << ((iface->ifa_flags & IFF_UP) ? "Sim" : "Nao")
-                  << "\nLoopback: " << ((iface->ifa_flags & IFF_LOOPBACK) ? "Sim" : "Nao")
-                  << "\n-------------------------\n";
     }
 
     return 0;
